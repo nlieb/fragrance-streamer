@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fragrance Streamer</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="panel filters">
+        <div class="panel-title">
+          <h1>Filters</h1>
+          <span id="connectionStatus">Offline</span>
+        </div>
+
+        <label>
+          Backend API URL
+          <input id="apiBaseInput" autocomplete="off">
+        </label>
+
+        <div class="button-row">
+          <button id="connectButton">Connect</button>
+          <button id="startButton">Start</button>
+          <button id="stopButton">Stop</button>
+        </div>
+
+        <section class="compact-section">
+          <button class="section-toggle" data-toggle="profilePanel">Interest Profile</button>
+          <div id="profilePanel" class="collapsed-section">
+            <div id="profileList" class="house-list"></div>
+            <button id="addHouseButton" class="secondary">Add house</button>
+            <button id="saveProfileButton">Save profile</button>
+          </div>
+        </section>
+
+        <section class="compact-section">
+          <button class="section-toggle" data-toggle="notificationPanel">Notifications</button>
+          <div id="notificationPanel" class="collapsed-section">
+            <label class="check-row">
+              <input id="notifyBottlesInput" type="checkbox">
+              Bottle matches
+            </label>
+            <label class="check-row">
+              <input id="notifyDecantsInput" type="checkbox">
+              Decant matches
+            </label>
+            <button id="saveNotificationButton">Save notification settings</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="panel matches">
+        <div class="panel-title">
+          <h1>Matches</h1>
+          <span id="lastUpdated">Never updated</span>
+        </div>
+        <div class="toolbar">
+          <button id="cardModeButton" class="active">Cards</button>
+          <button id="tableModeButton">Table</button>
+          <button id="clearUnreadButton" class="secondary">Clear unread</button>
+        </div>
+        <div id="cardList" class="cards"></div>
+        <table id="matchTable" class="match-table hidden">
+          <thead>
+            <tr>
+              <th>Posted</th>
+              <th>Seller</th>
+              <th>House</th>
+              <th>Fragrance</th>
+              <th>Price</th>
+              <th>$/ml</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel research">
+        <div class="panel-title">
+          <h1>Research</h1>
+          <button id="openRedditButton" class="secondary">Open Reddit</button>
+        </div>
+        <article id="researchSummary" class="research-summary">
+          Select a match to show research links.
+        </article>
+        <div id="researchLinks" class="research-grid"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
